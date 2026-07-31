@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МыслЯ — тату-студия в Екатеринбурге</title>
+<meta name="description" content="Студия авторской татуировки «МыслЯ» в Екатеринбурге. Мастер Евгений. Онлайн-запись, честный прайс.">
+<style>
+  :root{
+    --bg:#1A1B1D;
+    --bg-soft:#28292C;
+    --text:#E1E2E6;
+    --text-dim:#9A9BA1;
+    --bronze:#A3824D;
+    --gold:#CC5500;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1120px;margin:0 auto;padding:0 24px}
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:.75rem;
+    color:var(--bronze);
+    font-weight:600;
+    margin-bottom:14px;
+  }
+  h1,h2,h3{font-weight:700;letter-spacing:-.01em}
+  h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:18px}
+  .section{padding:96px 0}
+  .section-alt{background:linear-gradient(180deg,var(--bg) 0%,#1e1f22 100%)}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(26,27,29,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1120px;margin:0 auto;
+  }
+  .logo{
+    font-size:1.5rem;font-weight:800;letter-spacing:.02em;
+    color:var(--gold);
+  }
+  .logo span{color:var(--text)}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{
+    font-size:.92rem;color:var(--text-dim);
+    position:relative;padding-bottom:4px;transition:color .25s;
+  }
+  .nav-links a:hover{color:var(--text)}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--bronze);transition:width .3s;
+  }
+  .nav-links a:hover::after{width:100%}
+  .nav-phone{font-size:.92rem;color:var(--text);white-space:nowrap}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+  .burger span{width:24px;height:2px;background:var(--text)}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 30px;border-radius:100px;
+    font-size:.95rem;font-weight:600;cursor:pointer;
+    border:1px solid transparent;transition:all .25s ease;
+  }
+  .btn-primary{
+    background:var(--gold);color:#1A1B1D;
+  }
+  .btn-primary:hover{background:#e6c250;transform:translateY(-2px)}
+  .btn-outline{
+    background:transparent;border:1px solid rgba(225,226,230,.25);color:var(--text);
+  }
+  .btn-outline:hover{border-color:var(--bronze);color:var(--bronze)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;align-items:center;
+    padding-top:100px;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:url('Мастер.png') center 20% / cover no-repeat;
+    filter:brightness(.4) saturate(1.05);
+  }
+  .hero-bg::after{content:""}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(26,27,29,.55) 0%, rgba(26,27,29,.85) 75%, var(--bg) 100%);
+  }
+  .hero-content{position:relative;z-index:2;max-width:640px}
+  .hero-content .eyebrow{color:var(--gold)}
+  .hero-content h1{
+    font-size:clamp(2.4rem,6vw,4rem);
+    line-height:1.05;
+    margin-bottom:20px;
+  }
+  .hero-content h1 em{
+    font-style:normal;color:var(--gold);
+  }
+  .hero-content p{
+    font-size:1.1rem;color:var(--text-dim);max-width:520px;margin-bottom:36px;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:16px}
+  .hero-badge{
+    position:absolute;right:24px;bottom:40px;z-index:2;
+    display:flex;align-items:center;gap:10px;
+    color:var(--text-dim);font-size:.85rem;
+  }
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+
+  /* ---------- PHILOSOPHY ---------- */
+  .philo-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+  }
+  .philo-grid p{color:var(--text-dim);font-size:1.05rem;margin-bottom:16px}
+  .quote{
+    font-size:1.4rem;color:var(--gold);font-weight:600;
+    border-left:2px solid var(--bronze);padding-left:20px;margin:24px 0;
+  }
+  .philo-visual{
+    background:var(--bg-soft);
+    border-radius:var(--radius);
+    aspect-ratio:4/5;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(255,255,255,.06);
+    position:relative;overflow:hidden;
+  }
+  .philo-visual svg{width:60%;stroke:var(--bronze);transition:stroke .4s}
+  .philo-visual:hover svg{stroke:var(--gold)}
+
+  /* ---------- STYLES / PORTFOLIO ---------- */
+  .styles-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  }
+  .style-card{
+    background:var(--bg-soft);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:var(--radius);
+    overflow:hidden;text-align:center;
+    transition:border-color .3s, transform .3s;
+  }
+  .style-card:hover{border-color:var(--bronze);transform:translateY(-6px)}
+  .style-photo{aspect-ratio:4/5;overflow:hidden}
+  .style-photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+  .style-card:hover .style-photo img{transform:scale(1.05)}
+  .style-card-body{padding:22px}
+  .style-card h3{font-size:1.05rem;margin-bottom:8px}
+  .style-card p{font-size:.85rem;color:var(--text-dim)}
+
+  /* ---------- MASTER ---------- */
+  .master{
+    display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:center;
+  }
+  .master-photo{
+    border-radius:var(--radius);overflow:hidden;
+    border:1px solid rgba(255,255,255,.08);
+    aspect-ratio:4/5;
+  }
+  .master-photo img{width:100%;height:100%;object-fit:cover;object-position:70% 25%}
+  .master-info .eyebrow{margin-bottom:10px}
+  .master-info h2{margin-bottom:6px}
+  .master-role{color:var(--bronze);font-weight:600;margin-bottom:20px}
+  .master-info p{color:var(--text-dim);margin-bottom:16px}
+  .master-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .tag{
+    font-size:.8rem;padding:8px 16px;border-radius:100px;
+    background:var(--bg-soft);border:1px solid rgba(255,255,255,.08);color:var(--text-dim);
+  }
+
+  /* ---------- PRICING ---------- */
+  .price-list{
+    background:var(--bg-soft);border-radius:var(--radius);
+    border:1px solid rgba(255,255,255,.06);overflow:hidden;
+  }
+  .price-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 28px;border-bottom:1px solid rgba(255,255,255,.06);
+    transition:background .25s;
+  }
+  .price-row:last-child{border-bottom:none}
+  .price-row:hover{background:rgba(163,130,77,.08)}
+  .price-row .service{font-size:1.02rem}
+  .price-row .service small{display:block;color:var(--text-dim);font-size:.82rem;margin-top:4px}
+  .price-row .amount{color:var(--gold);font-weight:700;white-space:nowrap;margin-left:20px}
+  .price-note{margin-top:20px;color:var(--text-dim);font-size:.88rem;text-align:center}
+
+  /* ---------- BOOKING ---------- */
+  .booking-box{
+    background:var(--bg-soft);border-radius:var(--radius);
+    border:1px solid rgba(255,255,255,.06);
+    padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;
+  }
+  .booking-info h2{margin-bottom:14px}
+  .booking-info p{color:var(--text-dim);margin-bottom:24px}
+  .contact-line{
+    display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:.98rem;
+  }
+  .contact-line .ico{
+    width:36px;height:36px;border-radius:50%;background:rgba(163,130,77,.12);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    color:var(--bronze);font-size:1rem;
+  }
+  form{display:flex;flex-direction:column;gap:14px}
+  .field label{font-size:.82rem;color:var(--text-dim);display:block;margin-bottom:6px}
+  .field input, .field textarea{
+    width:100%;background:var(--bg);border:1px solid rgba(255,255,255,.1);
+    border-radius:8px;padding:12px 14px;color:var(--text);font-size:.95rem;
+    font-family:inherit;transition:border-color .25s;
+  }
+  .field input:focus, .field textarea:focus{outline:none;border-color:var(--bronze)}
+  .field textarea{resize:vertical;min-height:80px}
+  .form-note{font-size:.78rem;color:var(--text-dim);margin-top:2px}
+  .form-success{
+    display:none;background:rgba(204,85,0,.1);border:1px solid var(--gold);
+    border-radius:8px;padding:14px 16px;font-size:.9rem;color:var(--gold);margin-top:6px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:56px 0 32px;border-top:1px solid rgba(255,255,255,.06);
+  }
+  .footer-top{
+    display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;
+    margin-bottom:40px;
+  }
+  .footer-cta h2{font-size:1.6rem;margin-bottom:14px}
+  .footer-links{display:flex;gap:14px;flex-wrap:wrap}
+  .footer-links a{
+    padding:10px 18px;border-radius:100px;border:1px solid rgba(255,255,255,.12);
+    font-size:.88rem;color:var(--text-dim);transition:all .25s;
+  }
+  .footer-links a:hover{border-color:var(--bronze);color:var(--bronze)}
+  .footer-bottom{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    color:var(--text-dim);font-size:.82rem;
+    padding-top:24px;border-top:1px solid rgba(255,255,255,.06);
+  }
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .nav-links, .nav-phone{display:none}
+    .burger{display:flex}
+    .philo-grid, .master, .booking-box{grid-template-columns:1fr}
+    .styles-grid{grid-template-columns:repeat(2,1fr)}
+    .master-photo{max-width:280px}
+    .booking-box{padding:28px}
+  }
+  @media (max-width:480px){
+    .styles-grid{grid-template-columns:1fr}
+    .section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#top" class="logo">Мысл<span>Я</span></a>
+    <ul class="nav-links">
+      <li><a href="#philosophy">О студии</a></li>
+      <li><a href="#styles">Направления</a></li>
+      <li><a href="#master">Мастер</a></li>
+      <li><a href="#prices">Цены</a></li>
+      <li><a href="#booking">Запись</a></li>
+    </ul>
+    <a class="nav-phone" href="tel:+79123456789">+7 (912) 345-67-89</a>
+    <button class="burger" aria-label="Меню" onclick="document.querySelector('.nav-links').classList.toggle('open')"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <div class="eyebrow">Тату-студия · Екатеринбург</div>
+    <h1>Пришла мысля —<br><em>погнали бить!</em></h1>
+    <p>Студия авторской татуировки с характером. Переносим ваши идеи на кожу без лишнего пафоса и шаблонов.</p>
+    <div class="hero-actions">
+      <a href="https://t.me/myslya_ekb" target="_blank" rel="noopener" class="btn btn-primary">Обсудить мыслю</a>
+      <a href="#booking" class="btn btn-outline">Записаться онлайн</a>
+    </div>
+  </div>
+  <div class="hero-badge"><span class="dot"></span> Мастер Евгений · приём по записи</div>
+</section>
+
+<section class="section" id="philosophy">
+  <div class="container philo-grid">
+    <div>
+      <div class="eyebrow">Философия</div>
+      <h2>Что за «МыслЯ»?</h2>
+      <p>Мы не верим в скучные каталоги и конвейерные рисунки. Татуировка — это всегда импульс, идея, та самая внезапная «мысля», которая зажигает изнутри.</p>
+      <div class="quote">Мы здесь, чтобы поймать эту искру и превратить её в безупречный, чистый контур на вашем теле.</div>
+      <p>Комфортная атмосфера, стерильность и мастер, который понимает с полуслова.</p>
+    </div>
+    <div class="philo-visual">
+      <svg viewBox="0 0 100 100" fill="none" stroke-width="1.2">
+        <path d="M20 70 Q 30 20, 50 40 Q 70 60, 80 20" stroke-linecap="round"/>
+        <circle cx="80" cy="20" r="3"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="styles">
+  <div class="container">
+    <div class="eyebrow">Направления</div>
+    <h2>С чем работаем</h2>
+    <div class="styles-grid">
+      <div class="style-card">
+        <div class="style-photo"><img src="Минимализм.png" alt="Тату в стиле минимализм"></div>
+        <div class="style-card-body">
+          <h3>Минимализм</h3>
+          <p>Тонкая линия, лаконичные образы, точность каждого штриха.</p>
+        </div>
+      </div>
+      <div class="style-card">
+        <div class="style-photo"><img src="Графика.png" alt="Тату в стиле графика"></div>
+        <div class="style-card-body">
+          <h3>Графика</h3>
+          <p>Контурные и детальные композиции с акцентом на чистоту линии.</p>
+        </div>
+      </div>
+      <div class="style-card">
+        <div class="style-photo"><img src="Леттеринг.png" alt="Тату-леттеринг"></div>
+        <div class="style-card-body">
+          <h3>Леттеринг</h3>
+          <p>Надписи, цитаты и авторский шрифт под ваш смысл.</p>
+        </div>
+      </div>
+      <div class="style-card">
+        <div class="style-photo"><img src="Blackwork.png" alt="Тату в стиле blackwork"></div>
+        <div class="style-card-body">
+          <h3>Blackwork</h3>
+          <p>Плотный чёрный, крупные формы, характер без полутонов.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="master">
+  <div class="container master">
+    <div class="master-photo">
+      <img src="Мастер.png" alt="Мастер Евгений за работой в студии МыслЯ">
+    </div>
+    <div class="master-info">
+      <div class="eyebrow">Мастер студии</div>
+      <h2>Евгений</h2>
+      <div class="master-role">Тату-мастер · 8 лет практики</div>
+      <p>Специализируюсь на графике, минимализме и чёрно-белых работах. Для меня важен не поток, а конкретный человек и его идея — поэтому в день беру ограниченное число сеансов.</p>
+      <p>Каждый эскиз разрабатывается индивидуально: обсуждаем идею, референсы и место на теле, чтобы результат сел точно и держался годами.</p>
+      <div class="master-tags">
+        <span class="tag">Графика</span>
+        <span class="tag">Минимализм</span>
+        <span class="tag">Black &amp; Grey</span>
+        <span class="tag">Леттеринг</span>
+        <span class="tag">Индивидуальные эскизы</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="prices">
+  <div class="container">
+    <div class="eyebrow">Прайс</div>
+    <h2>Честный прайс</h2>
+    <div class="price-list">
+      <div class="price-row">
+        <div class="service">Консультация и разработка эскиза<small>Обсуждение идеи, референсов, места нанесения</small></div>
+        <div class="amount">0 ₽</div>
+      </div>
+      <div class="price-row">
+        <div class="service">Мини-тату и надписи<small>До 5 см, простые формы и леттеринг</small></div>
+        <div class="amount">от 3 000 ₽</div>
+      </div>
+      <div class="price-row">
+        <div class="service">Контурная графика и детальные работы<small>Средний формат, проработанные композиции</small></div>
+        <div class="amount">от 6 000 ₽</div>
+      </div>
+      <div class="price-row">
+        <div class="service">Масштабные проекты<small>Рукава, спина, крупные сюжеты</small></div>
+        <div class="amount">индивидуально</div>
+      </div>
+    </div>
+    <p class="price-note">Итоговая стоимость зависит от размера, детализации и расположения — фиксируется на бесплатной консультации.</p>
+  </div>
+</section>
+
+<section class="section" id="booking">
+  <div class="container">
+    <div class="booking-box">
+      <div class="booking-info">
+        <div class="eyebrow">Онлайн-запись</div>
+        <h2>Мысля уже пришла?</h2>
+        <p>Не откладывай на потом. Оставь заявку — свяжемся, чтобы обсудить идею и подобрать удобное время.</p>
+        <div class="contact-line"><span class="ico">☎</span> <a href="tel:+79123456789">+7 (912) 345-67-89</a></div>
+        <div class="contact-line"><span class="ico">✈</span> <a href="https://t.me/myslya_ekb" target="_blank" rel="noopener">Telegram · @myslya_ekb</a></div>
+        <div class="contact-line"><span class="ico">M</span> <a href="https://max.ru/u/myslya_ekb" target="_blank" rel="noopener">MAX · @myslya_ekb</a></div>
+        <div class="contact-line"><span class="ico">📍</span> Екатеринбург, ул. Малышева, 51, студия «МыслЯ»</div>
+        <div class="contact-line"><span class="ico">🕑</span> Ежедневно, 12:00–21:00 по записи</div>
+      </div>
+      <form id="bookingForm" onsubmit="return handleBooking(event)">
+        <div class="field">
+          <label for="name">Имя</label>
+          <input id="name" type="text" required placeholder="Как к вам обращаться">
+        </div>
+        <div class="field">
+          <label for="phone">Телефон или Telegram</label>
+          <input id="phone" type="text" required placeholder="+7 ... или @username">
+        </div>
+        <div class="field">
+          <label for="idea">Идея эскиза</label>
+          <textarea id="idea" placeholder="Пара слов о том, что хотите набить"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Отправить заявку</button>
+        <div class="form-success" id="formSuccess">Заявка отправлена ✓ Мы свяжемся с вами в ближайшее время.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-cta">
+        <h2>Мысля уже пришла?<br>Не откладывай на потом.</h2>
+      </div>
+      <div class="footer-links">
+        <a href="https://t.me/myslya_ekb" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://max.ru/u/myslya_ekb" target="_blank" rel="noopener">MAX</a>
+        <a href="tel:+79123456789">Позвонить</a>
+        <a href="#styles">Портфолио мастера</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Тату-студия «МыслЯ», Екатеринбург</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function handleBooking(e){
+    e.preventDefault();
+    document.getElementById('formSuccess').style.display = 'block';
+    document.getElementById('bookingForm').reset();
+    return false;
+  }
+</script>
+
+</body>
+</html>
